@@ -1098,10 +1098,10 @@
     }
   </style>
 </head>
-<body class="is-locked">
+<body>
 
-<!-- REAL-TIME MIDNIGHT COUNTDOWN GATE -->
-<section class="countdown-gate" id="countdown-gate" aria-live="polite" aria-label="New Year 2027 Countdown">
+<!-- REAL-TIME MIDNIGHT COUNTDOWN GATE (temporarily hidden for preview) -->
+<section class="countdown-gate" id="countdown-gate" aria-live="polite" aria-label="New Year 2027 Countdown" style="display:none;">
   <div class="countdown-card">
     <div class="countdown-icon" aria-hidden="true">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2056,6 +2056,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   /* ===== MIDNIGHT COUNTDOWN GATE (Jan 1, 2027 · 12:00 AM IST) ===== */
+  var COUNTDOWN_ENABLED = false;
   var UNLOCK_AT = new Date("2027-01-01T00:00:00+05:30").getTime();
   var cdGate = document.getElementById("countdown-gate");
   var cdDaysWrap = document.getElementById("cd-days-wrap");
@@ -2174,14 +2175,18 @@ document.addEventListener("DOMContentLoaded", function () {
   /* ===== INITIALIZE ===== */
   initMatch();
   syncUI();
-  renderCountdown(false);
-  syncServerClock();
-  cdTimer = setInterval(function () {
-    renderCountdown(timeVerified);
-  }, 1000);
-  document.addEventListener("visibilitychange", function () {
-    if (!document.hidden && !surpriseUnlocked) syncServerClock();
-  });
+  if (COUNTDOWN_ENABLED) {
+    renderCountdown(false);
+    syncServerClock();
+    cdTimer = setInterval(function () {
+      renderCountdown(timeVerified);
+    }, 1000);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && !surpriseUnlocked) syncServerClock();
+    });
+  } else {
+    unlockSurprise(false);
+  }
 });
 </script>
 </body>
